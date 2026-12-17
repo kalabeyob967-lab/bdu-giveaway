@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDU Giveaway</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;padding:18px;background:#0d1f1a;color:#fff;font-family:system-ui,sans-serif}
+nav{display:flex;gap:6px;margin:18px 0}
+button{flex:1;padding:12px;border:0;border-radius:10px;background:#17332b;color:#fff;font-weight:600}
+button.on{background:#4fd1a1;color:#0d1f1a}
+.card{padding:18px;margin-bottom:10px;border:1px solid #2c5246;border-radius:12px;background:#132a23}
+</style></head><body>
+<h2>BDU Giveaway</h2>
+<div id="hello">Loading…</div>
+<nav><button data-t="home" class="on">Home</button><button data-t="tickets">My Tickets</button><button data-t="winners">Winners</button></nav>
+<main id="view"></main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbw9YRi3ZCK8X43vQNVgypAo-gv3W1G1viuxOQ-1SpqLnJJTeF7yIOkvWvGSC6p6ahuX/exec'
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+let data, tab = 'home';
+
+function render() {
+  const view = document.getElementById('view');
+  view.textContent = '';
+  const card = text => {
+    const d = document.createElement('div');
+    d.className = 'card'; d.textContent = text; view.append(d);
+  };
+  if (!data) return;
+  if (tab === 'home') {
+    card(data.open ? 'Free giveaway is open. ' + data.count + ' students registered.' : 'This giveaway is closed.');
+    if (data.open && !data.ticket) card('To join, close this screen, send /start to the bot and tap Join.');
+  }
+  if (tab === 'tickets') card(data.ticket ? 'Your free ticket: ' + data.ticket : 'You have no ticket yet.');
+  if (tab === 'winners') card(data.winner ? 'Winner: ' + data.winner : 'No winner yet.');
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  tab = b.dataset.t;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+fetch(API + '?api=1', { method: 'POST', body: tg.initData })
+  .then(r => r.json())
+  .then(d => {
+    if (d.error) throw new Error(d.error);
+    data = d;
+    document.getElementById('hello').textContent = 'Hello, ' + d.name;
+    render();
+  })
+  .catch(() => document.getElementById('hello').textContent = 'Could not load. Open this from the bot and try again.');
+</script></body></html>
