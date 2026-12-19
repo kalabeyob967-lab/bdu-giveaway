@@ -22,6 +22,7 @@ button.on,.main{background:#2fe0a0;color:#032416}
 .main{width:100%;margin-top:16px}
 footer{display:flex;gap:10px;justify-content:center;margin-top:18px}
 #board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#board button{padding:12px 0}#board button:disabled{opacity:.25}#board button.mine{opacity:1;background:#ffd24a;color:#2b1d00}
+.pic{display:block;width:100%;max-width:420px;margin:0 auto 10px;border-radius:14px;cursor:pointer}.timer{font-size:26px;font-weight:800;color:#ffd24a;margin:6px 0}
 .gold{background:#ffd24a;color:#2b1d00}
 </style></head><body>
 <header><div class="logo">🎁</div><div><h1>BDU STUDENTS LOTTERY</h1>
@@ -36,67 +37,104 @@ footer{display:flex;gap:10px;justify-content:center;margin-top:18px}
 <b style="color:#ffd24a">How to participate</b>
 <ol><li>Choose an open draw by tapping the prize picture.</li><li>Select one available number.</li><li>Confirm your choice. No payment is needed.</li><li>See your number under My Tickets.</li></ol>
 <b style="color:#ffd24a">Important rules</b>
-<ol><li>Entry is free. Never send money to anyone.</li><li>One number per student, using an accurate Telegram profile.</li><li>A taken number cannot be chosen again.</li><li>The winner is chosen at random from all entries.</li><li>The winner must show a BDU student ID.</li><li>The winner is announced in the Winners tab.</li></ol>
+<ol><li>Entry is free. Never send money to anyone.</li><li>One number per student, using an accurate Telegram profile.</li><li>A taken number cannot be chosen again.</li><li>Every draw has a countdown. When it ends, the winner is chosen at random and announced.</li><li>The winner must show a BDU student ID.</li><li>The winner is announced in the Winners tab.</li></ol>
 For questions or complaints, contact us at <a href="#" data-u="Thekinabu" style="color:#9ab8ff">@Thekinabu</a> or <a href="#" data-u="jkalukal" style="color:#9ab8ff">@jkalukal</a>.
 </div>
-<img id="prize" src="airpods.png" alt="Prize: AirPods. Tap to pick a number" style="display:block;width:100%;max-width:420px;margin:0 auto 12px;border-radius:16px;cursor:pointer;">
-<div class="card" id="view">Loading…</div>
-<div id="board"></div>
+<div id="view"></div>
 <button class="main" id="channel">📢 JOIN OFFICIAL CHANNEL</button>
 <footer><button class="main" id="support" style="width:auto;margin:0">Support</button><button class="gold" id="community">Community</button></footer>
 <script>
-  window.onerror = (m, s, l) => document.body.prepend('ERROR: ' + m + ' (line ' + l + ')');
-const API = 'https://script.google.com/macros/s/AKfycbw9YRi3ZCK8X43vQNVgypAo-gv3W1G1viuxOQ-1SpqLnJJTeF7yIOkvWvGSC6p6ahuX/exec';
+
+const API = 'PASTE_YOUR_EXEC_URL_HERE';
 const CHANNEL = 'PASTE_YOUR_CHANNEL_LINK_HERE'; // like https://t.me/yourchannel
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const $ = id => document.getElementById(id);
-let data, error = '', tab = 'home', showBoard = false;
+let data, error = '', tab = 'home', sel = null, offset = 0;
 const me = tg.initDataUnsafe.user;
 if (me) $('hello').textContent = 'Hello, ' + me.first_name + '! 👋';
+
+const p2 = n => String(n).padStart(2, '0');
+function fmt(ms) {
+  if (ms <= 0) return 'Ending…';
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400);
+  return (d ? d + 'd ' : '') + p2(Math.floor(s % 86400 / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function say(text) { tg.initData ? tg.showAlert(text) : alert(text); }
+function go(url) { tg.initData ? tg.openTelegramLink(url) : window.open(url, '_blank'); }
 
 function render() {
   $('title').textContent = { home: '🍀 Available Lotteries', tickets: '🎟 My Tickets', winners: '🏆 Winners' }[tab];
   $('rules').hidden = tab !== 'home';
   if (tab !== 'home') $('rulesBox').hidden = true;
-  $('board').textContent = '';
-  $('prize').style.display = tab === 'home' ? 'block' : 'none';
-  if (!data) { $('view').textContent = { home: '', tickets: 'Your number will show here.\n', winners: 'The winner will show here.\n' }[tab] + (error || 'Loading…'); return; }
+  const v = $('view'); v.textContent = '';
+  if (!data) { v.append(el('div', 'card', error || 'Loading…')); return; }
   $('count').textContent = '👥 ' + data.count + ' registered users';
   $('hello').textContent = 'Hello, ' + data.name + '! 👋';
-  let text;
-  if (tab === 'home') text = data.open ? (data.number ? 'Your number is ' + data.number + '. Good luck!' : 'A free draw is open! Tap the prize picture to pick a number.') : 'No lotteries are open right now. Please check again soon.';
-  if (tab === 'tickets') text = data.number ? 'Your free number: ' + data.number : 'You have no tickets yet.';
-  if (tab === 'winners') text = data.winner ? 'Winner: ' + data.winner : 'No winner yet.';
-  $('view').textContent = text;
-  if (tab !== 'home' || !data.open || !showBoard) return;
-  for (let n = 1; n <= 100; n++) {
-    const b = document.createElement('button');
-    b.textContent = n;
-    b.disabled = Boolean(data.number) || data.taken.includes(n);
-    if (n === data.number) b.className = 'mine';
-    b.onclick = () => tg.showConfirm('Take number ' + n + '? Your name is saved for this draw.', ok => ok && load(n));
-    $('board').append(b);
+  if (tab === 'tickets') {
+    if (!data.tickets.length) v.append(el('div', 'card', 'You have no tickets yet.'));
+    data.tickets.forEach(t => v.append(el('div', 'card', t.name + '\nNumber ' + t.number + ' · ' + { open: 'waiting for the draw', won: '🏆 you won!', closed: 'draw finished' }[t.status])));
+    return;
   }
+  if (tab === 'winners') {
+    if (!data.winners.length) v.append(el('div', 'card', 'No winners yet.'));
+    data.winners.forEach(w => v.append(el('div', 'card', '🏆 ' + w.name + '\nWinner: ' + w.winner + ' (number ' + w.number + ')')));
+    return;
+  }
+  if (!data.draws.length) { v.append(el('div', 'card', 'No lotteries are open right now. Please check again soon.')); return; }
+  data.draws.forEach(d => {
+    const c = el('div', 'card');
+    const img = el('img', 'pic'); img.src = d.image; img.alt = d.name;
+    img.onclick = () => {
+      if (d.mine) return say('You already have number ' + d.mine + ' in this draw.');
+      sel = sel === d.id ? null : d.id; render();
+    };
+    const t = el('div', 'timer'); t.dataset.end = d.endsAt;
+    c.append(img, el('b', '', d.name), t, el('div', '', d.mine ? 'Your number: ' + d.mine : 'Tap the picture to pick your number'));
+    if (sel === d.id && !d.mine) {
+      const g = el('div'); g.id = 'board';
+      for (let n = 1; n <= 100; n++) {
+        const b = el('button', '', n);
+        b.disabled = d.taken.includes(n);
+        b.onclick = () => tg.showConfirm('Take number ' + n + ' for ' + d.name + '?', ok => ok && load(d.id, n));
+        g.append(b);
+      }
+      c.append(g);
+    }
+    v.append(c);
+  });
+  tick();
 }
 
-function load(pick) {
-  data = null; error = '';
-  render();
+function tick() {
+  document.querySelectorAll('.timer').forEach(t => {
+    const left = Number(t.dataset.end) - (Date.now() + offset);
+    t.textContent = '⏳ ' + fmt(left);
+    if (left <= 0 && !t.dataset.done) { t.dataset.done = 1; setTimeout(() => load(), 3000); }
+  });
+}
+setInterval(tick, 1000);
+
+function load(drawId, pick) {
   if (!API.startsWith('https://script.google.com/')) { error = 'Paste your /exec link into index.html.'; return render(); }
   if (!tg.initData) { error = 'Open this from the bot menu button.'; return render(); }
-  fetch(API + '?api=1' + (pick ? '&pick=' + pick : ''), { method: 'POST', body: tg.initData })
+  fetch(API + '?api=1' + (pick ? '&drawId=' + drawId + '&pick=' + pick : ''), { method: 'POST', body: tg.initData })
     .then(r => r.json())
     .then(d => {
       if (d.error) throw new Error(d.error);
-      data = d; render();
-      if (d.message) tg.showAlert(d.message);
+      data = d; offset = d.now - Date.now(); error = '';
+      if (pick) sel = null;
+      render();
+      if (d.message) say(d.message);
     })
     .catch(e => { error = 'Could not load: ' + e.message; render(); });
 }
-
-function say(text) { tg.initData ? tg.showAlert(text) : alert(text); }
-function go(url) { tg.initData ? tg.openTelegramLink(url) : window.open(url, '_blank'); }
 
 function openChannel() {
   if (CHANNEL.startsWith('https://t.me/')) go(CHANNEL);
@@ -108,11 +146,10 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   render();
 });
-$('prize').onclick = () => { if (!data) return say(error || 'Loading…'); if (!data.open) return say('There are no open lotteries right now. Check back soon!'); showBoard = true; render(); $('board').scrollIntoView({ behavior: 'smooth' }); };
 document.querySelectorAll('a[data-u]').forEach(a => a.onclick = ev => { ev.preventDefault(); go('https://t.me/' + a.dataset.u); });
 $('refresh').onclick = () => load();
 $('rules').onclick = () => $('rulesBox').hidden = !$('rulesBox').hidden;
 $('channel').onclick = $('community').onclick = openChannel;
 $('support').onclick = () => go('https://t.me/jkalukal');
-load();
+render(); load();
 </script></body></html>
