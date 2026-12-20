@@ -24,39 +24,88 @@ footer{display:flex;gap:10px;justify-content:center;margin-top:18px}
 #board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#board button{padding:12px 0}#board button:disabled{opacity:.25}#board button.mine{opacity:1;background:#ffd24a;color:#2b1d00}
 .pic{display:block;width:100%;max-width:420px;margin:0 auto 10px;border-radius:14px;cursor:pointer}.timer{font-size:26px;font-weight:800;color:#ffd24a;margin:6px 0}
 .gold{background:#ffd24a;color:#2b1d00}
+.gal{position:relative;max-width:420px;margin:0 auto 10px}.gal .pic{margin:0 auto}
+.arrow{position:absolute;top:40%;padding:6px 13px;font-size:24px;background:#000a;color:#fff;border:0}.arrow.l{left:6px}.arrow.r{right:6px}
+.dots{text-align:center;margin-top:8px}.dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#2c5246}.dots span.on{background:#ffd24a}
+.tools{display:flex;gap:8px;margin-left:auto}.tools button{padding:10px 12px;font-size:15px}
+body.light{color:#06281b;background:radial-gradient(120% 50% at 100% 0,#c9efdc 0,transparent 60%),#f1faf5}
+body.light small{color:#3d6b58}body.light header{border-color:#9fd9bf}
+body.light button:not(.main):not(.on):not(.gold){background:#fff;color:#06281b;border-color:#9fd9bf}
+body.light .card{background:#fff;color:#27493a;border-color:#9fd9bf}body.light .logo{background:#dff5ea}
+body.light .pill{color:#0a7a52;border-color:#9fd9bf}body.light #board button:disabled{opacity:.3}
 </style></head><body>
 <header><div class="logo">🎁</div><div><h1>BDU STUDENTS LOTTERY</h1>
-<small>Free to enter. Your chance to win.</small><br><span class="pill" id="count">👥 …</span></div></header>
-<div class="label">WELCOME</div><h2 id="hello">Hello, Student! 👋</h2>
-<small>Join free draws and follow your entries.</small>
-<nav><button data-t="home" class="on">🏠 Home</button><button data-t="tickets">🎟 My Tickets</button><button data-t="winners">🏆 Winners</button></nav>
-<div class="row"><b id="title"></b><button id="refresh">🔄 Refresh</button></div>
-<button class="wide" id="rules">📖 How to Use &amp; Rules ›</button>
-<div class="card" id="rulesBox" hidden style="text-align:left;white-space:normal">
-<h3>How to use BDU LOTTERY</h3>
-<b style="color:#ffd24a">How to participate</b>
-<ol><li>Choose an open draw by tapping the prize picture.</li><li>Select one available number.</li><li>Confirm your choice. No payment is needed.</li><li>See your number under My Tickets.</li></ol>
-<b style="color:#ffd24a">Important rules</b>
-<ol><li>Entry is free. Never send money to anyone.</li><li>One number per student, using an accurate Telegram profile.</li><li>A taken number cannot be chosen again.</li><li>Every draw has a countdown. When it ends, the winner is chosen at random and announced.</li><li>The winner must show a BDU student ID.</li><li>The winner is announced in the Winners tab.</li></ol>
-For questions or complaints, contact us at <a href="#" data-u="Thekinabu" style="color:#9ab8ff">@Thekinabu</a> or <a href="#" data-u="jkalukal" style="color:#9ab8ff">@jkalukal</a>.
-</div>
+<small data-i="sub"></small><br><span class="pill" id="count">👥 …</span></div>
+<div class="tools"><button id="langBtn">አማ</button><button id="themeBtn">🌙</button></div></header>
+<div class="label" data-i="welcome"></div><h2 id="hello">Hello, Student! 👋</h2>
+<small data-i="intro"></small>
+<nav><button data-t="home" class="on" data-i="home"></button><button data-t="tickets" data-i="tickets"></button><button data-t="winners" data-i="winners"></button></nav>
+<div class="row"><b id="title"></b><button id="refresh" data-i="refresh"></button></div>
+<button class="wide" id="rules" data-i="rules"></button>
+<div class="card" id="rulesBox" hidden style="text-align:left;white-space:normal"></div>
 <div id="view"></div>
-<button class="main" id="channel">📢 JOIN OFFICIAL CHANNEL</button>
-<footer><button class="main" id="support" style="width:auto;margin:0">Support</button><button class="gold" id="community">Community</button></footer>
+<button class="main" id="channel" data-i="channel"></button>
+<footer><button class="main" id="support" style="width:auto;margin:0" data-i="support"></button><button class="gold" id="community" data-i="community"></button></footer>
 <script>
 
-const API = 'https://script.google.com/macros/s/AKfycbw9YRi3ZCK8X43vQNVgypAo-gv3W1G1viuxOQ-1SpqLnJJTeF7yIOkvWvGSC6p6ahuX/exec';
+const API = 'PASTE_YOUR_EXEC_URL_HERE';
 const CHANNEL = 'PASTE_YOUR_CHANNEL_LINK_HERE'; // like https://t.me/yourchannel
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const $ = id => document.getElementById(id);
+
+const L = {
+  en: {
+    sub: 'Free to enter. Your chance to win.', welcome: 'WELCOME', intro: 'Join free draws and follow your entries.',
+    home: '🏠 Home', tickets: '🎟 My Tickets', winners: '🏆 Winners', refresh: '🔄 Refresh', rules: '📖 How to Use & Rules ›',
+    tHome: '🍀 Available Lotteries', tTickets: '🎟 My Tickets', tWinners: '🏆 Winners',
+    hello: 'Hello, ', users: n => '👥 ' + n + ' registered users', loading: 'Loading…', ending: 'Ending…',
+    none: 'No lotteries are open right now. Please check again soon.', noTickets: 'You have no tickets yet.', noWinners: 'No winners yet.',
+    number: 'Number ', open: 'waiting for the draw', won: '🏆 you won!', closed: 'draw finished', winner: 'Winner: ',
+    your: 'Your number: ', tap: 'Tap the picture to pick your number',
+    already: n => 'You already have number ' + n + ' in this draw.', confirm: (n, p) => 'Take number ' + n + ' for ' + p + '?',
+    channel: '📢 JOIN OFFICIAL CHANNEL', support: 'Support', community: 'Community', soon: 'The channel is coming soon.',
+    errPaste: 'Paste your /exec link into index.html.', errOpen: 'Open this from the bot menu button.', errLoad: 'Could not load: ',
+    rulesHtml: `<h3>How to use BDU LOTTERY</h3><b style="color:#ffd24a">How to participate</b>
+<ol><li>Choose an open draw by tapping the prize picture.</li><li>Select one available number.</li><li>Confirm your choice. No payment is needed.</li><li>See your number under My Tickets.</li></ol>
+<b style="color:#ffd24a">Important rules</b>
+<ol><li>Entry is free. Never send money to anyone.</li><li>One number per student, using an accurate Telegram profile.</li><li>A taken number cannot be chosen again.</li><li>Every draw has a countdown. When it ends, the winner is chosen at random and announced.</li><li>The winner must show a BDU student ID.</li><li>The winner is announced in the Winners tab.</li></ol>
+For questions or complaints, contact us at <a href="#" data-u="Thekinabu" style="color:#9ab8ff">@Thekinabu</a> or <a href="#" data-u="jkalukal" style="color:#9ab8ff">@jkalukal</a>.`
+  },
+  am: {
+    sub: 'ለመሳተፍ ነፃ። ዕድልዎን ይሞክሩ።', welcome: 'እንኳን ደህና መጡ', intro: 'በነፃ ዕጣዎች ይሳተፉ፤ ትኬቶችዎን ይከታተሉ።',
+    home: '🏠 ዋና ገጽ', tickets: '🎟 የእኔ ትኬቶች', winners: '🏆 አሸናፊዎች', refresh: '🔄 አድስ', rules: '📖 አጠቃቀምና ደንቦች ›',
+    tHome: '🍀 ያሉ ዕጣዎች', tTickets: '🎟 የእኔ ትኬቶች', tWinners: '🏆 አሸናፊዎች',
+    hello: 'ሰላም, ', users: n => '👥 ' + n + ' የተመዘገቡ ተጠቃሚዎች', loading: 'በመጫን ላይ…', ending: 'በመጠናቀቅ ላይ…',
+    none: 'አሁን ክፍት ዕጣ የለም። እባክዎ በቅርቡ እንደገና ይመልከቱ።', noTickets: 'እስካሁን ምንም ትኬት የለዎትም።', noWinners: 'እስካሁን አሸናፊ የለም።',
+    number: 'ቁጥር ', open: 'ዕጣውን በመጠበቅ ላይ', won: '🏆 አሸንፈዋል!', closed: 'ዕጣው ተጠናቋል', winner: 'አሸናፊ፦ ',
+    your: 'የእርስዎ ቁጥር፦ ', tap: 'ቁጥር ለመምረጥ ስዕሉን ይንኩ',
+    already: n => 'በዚህ ዕጣ ቁጥር ' + n + ' አለዎት።', confirm: (n, p) => 'ቁጥር ' + n + ' ለ' + p + ' ይውሰዱ?',
+    channel: '📢 ኦፊሴላዊውን ቻናል ይቀላቀሉ', support: 'እገዛ', community: 'ማህበረሰብ', soon: 'ቻናሉ በቅርቡ ይከፈታል።',
+    errPaste: 'የ /exec ሊንክዎን በ index.html ውስጥ ያስገቡ።', errOpen: 'ይህንን ከቦቱ ምናሌ ቁልፍ ይክፈቱ።', errLoad: 'መጫን አልተቻለም፦ ',
+    rulesHtml: `<h3>BDU ዕጣን እንዴት መጠቀም ይቻላል</h3><b style="color:#ffd24a">እንዴት መሳተፍ ይቻላል</b>
+<ol><li>የሽልማቱን ስዕል በመንካት ክፍት ዕጣ ይምረጡ።</li><li>አንድ ነፃ ቁጥር ይምረጡ።</li><li>ምርጫዎን ያረጋግጡ። ምንም ክፍያ አያስፈልግም።</li><li>ቁጥርዎን በ«የእኔ ትኬቶች» ውስጥ ይመልከቱ።</li></ol>
+<b style="color:#ffd24a">አስፈላጊ ደንቦች</b>
+<ol><li>ተሳትፎ ነፃ ነው። ለማንም ገንዘብ አይላኩ።</li><li>በአንድ ተማሪ አንድ ቁጥር፤ ትክክለኛ የቴሌግራም መገለጫ ይጠቀሙ።</li><li>የተወሰደ ቁጥር እንደገና ሊመረጥ አይችልም።</li><li>እያንዳንዱ ዕጣ የሰዓት ቆጣሪ አለው። ሲያልቅ አሸናፊው በዘፈቀደ ተመርጦ ይገለጻል።</li><li>አሸናፊው የBDU የተማሪ መታወቂያ ማሳየት አለበት።</li><li>አሸናፊው በ«አሸናፊዎች» ገጽ ይገለጻል።</li></ol>
+ለጥያቄ ወይም ቅሬታ <a href="#" data-u="Thekinabu" style="color:#9ab8ff">@Thekinabu</a> ወይም <a href="#" data-u="jkalukal" style="color:#9ab8ff">@jkalukal</a> ያነጋግሩ።`
+  }
+};
+const SERVER = {
+  'You already have a number in this draw.': 'በዚህ ዕጣ አስቀድመው ቁጥር አለዎት።',
+  'That number was just taken. Pick another.': 'ይህ ቁጥር አሁን ተወስዷል። ሌላ ይምረጡ።',
+  'This draw has ended.': 'ይህ ዕጣ ተጠናቋል።'
+};
+
+let lang = 'en', theme = 'dark';
+try { lang = localStorage.getItem('lang') || ((tg.initDataUnsafe.user || {}).language_code === 'am' ? 'am' : 'en'); theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+const t = k => L[lang][k];
 let data, error = '', tab = 'home', sel = null, offset = 0;
+const pos = {};
 const me = tg.initDataUnsafe.user;
-if (me) $('hello').textContent = 'Hello, ' + me.first_name + '! 👋';
 
 const p2 = n => String(n).padStart(2, '0');
 function fmt(ms) {
-  if (ms <= 0) return 'Ending…';
+  if (ms <= 0) return t('ending');
   const s = Math.floor(ms / 1000), d = Math.floor(s / 86400);
   return (d ? d + 'd ' : '') + p2(Math.floor(s % 86400 / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
 }
@@ -69,40 +118,64 @@ function el(tag, cls, text) {
 function say(text) { tg.initData ? tg.showAlert(text) : alert(text); }
 function go(url) { tg.initData ? tg.openTelegramLink(url) : window.open(url, '_blank'); }
 
+function applyStatic() {
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  $('rulesBox').innerHTML = t('rulesHtml');
+  $('rulesBox').querySelectorAll('a[data-u]').forEach(a => a.onclick = ev => { ev.preventDefault(); go('https://t.me/' + a.dataset.u); });
+  $('langBtn').textContent = lang === 'en' ? 'አማ' : 'EN';
+  $('themeBtn').textContent = theme === 'dark' ? '🌙' : '☀️';
+  document.body.classList.toggle('light', theme === 'light');
+  $('hello').textContent = t('hello') + (data ? data.name : me ? me.first_name : '') + '! 👋';
+  if (data) $('count').textContent = t('users')(data.count);
+}
+
 function render() {
-  $('title').textContent = { home: '🍀 Available Lotteries', tickets: '🎟 My Tickets', winners: '🏆 Winners' }[tab];
+  $('title').textContent = t({ home: 'tHome', tickets: 'tTickets', winners: 'tWinners' }[tab]);
   $('rules').hidden = tab !== 'home';
   if (tab !== 'home') $('rulesBox').hidden = true;
   const v = $('view'); v.textContent = '';
-  if (!data) { v.append(el('div', 'card', error || 'Loading…')); return; }
-  $('count').textContent = '👥 ' + data.count + ' registered users';
-  $('hello').textContent = 'Hello, ' + data.name + '! 👋';
+  if (!data) { v.append(el('div', 'card', error || t('loading'))); return; }
   if (tab === 'tickets') {
-    if (!data.tickets.length) v.append(el('div', 'card', 'You have no tickets yet.'));
-    data.tickets.forEach(t => v.append(el('div', 'card', t.name + '\nNumber ' + t.number + ' · ' + { open: 'waiting for the draw', won: '🏆 you won!', closed: 'draw finished' }[t.status])));
+    if (!data.tickets.length) v.append(el('div', 'card', t('noTickets')));
+    data.tickets.forEach(x => v.append(el('div', 'card', x.name + '\n' + t('number') + x.number + ' · ' + t(x.status))));
     return;
   }
   if (tab === 'winners') {
-    if (!data.winners.length) v.append(el('div', 'card', 'No winners yet.'));
-    data.winners.forEach(w => v.append(el('div', 'card', '🏆 ' + w.name + '\nWinner: ' + w.winner + ' (number ' + w.number + ')')));
+    if (!data.winners.length) v.append(el('div', 'card', t('noWinners')));
+    data.winners.forEach(w => v.append(el('div', 'card', '🏆 ' + w.name + '\n' + t('winner') + w.winner + ' (' + t('number').trim() + ' ' + w.number + ')')));
     return;
   }
-  if (!data.draws.length) { v.append(el('div', 'card', 'No lotteries are open right now. Please check again soon.')); return; }
+  if (!data.draws.length) { v.append(el('div', 'card', t('none'))); return; }
   data.draws.forEach(d => {
     const c = el('div', 'card');
-    const img = el('img', 'pic'); img.src = d.image; img.alt = d.name;
+    const pics = String(d.image).split(',').map(x => x.trim()).filter(Boolean);
+    const i = pos[d.id] || 0;
+    const box = el('div', 'gal');
+    const img = el('img', 'pic'); img.src = pics[i]; img.alt = d.name;
     img.onclick = () => {
-      if (d.mine) return say('You already have number ' + d.mine + ' in this draw.');
+      if (d.mine) return say(t('already')(d.mine));
       sel = sel === d.id ? null : d.id; render();
     };
-    const t = el('div', 'timer'); t.dataset.end = d.endsAt;
-    c.append(img, el('b', '', d.name), t, el('div', '', d.mine ? 'Your number: ' + d.mine : 'Tap the picture to pick your number'));
+    box.append(img);
+    if (pics.length > 1) {
+      const step = k => { pos[d.id] = (i + k + pics.length) % pics.length; render(); };
+      const prev = el('button', 'arrow l', '‹'), next = el('button', 'arrow r', '›');
+      prev.onclick = () => step(-1); next.onclick = () => step(1);
+      const dots = el('div', 'dots');
+      pics.forEach((_, j) => dots.append(el('span', j === i ? 'on' : '')));
+      let x0 = 0;
+      img.ontouchstart = e => { x0 = e.touches[0].clientX; };
+      img.ontouchend = e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); };
+      box.append(prev, next, dots);
+    }
+    const tm = el('div', 'timer'); tm.dataset.end = d.endsAt;
+    c.append(box, el('b', '', d.name), tm, el('div', '', d.mine ? t('your') + d.mine : t('tap')));
     if (sel === d.id && !d.mine) {
       const g = el('div'); g.id = 'board';
       for (let n = 1; n <= 100; n++) {
         const b = el('button', '', n);
         b.disabled = d.taken.includes(n);
-        b.onclick = () => tg.showConfirm('Take number ' + n + ' for ' + d.name + '?', ok => ok && load(d.id, n));
+        b.onclick = () => tg.showConfirm(t('confirm')(n, d.name), ok => ok && load(d.id, n));
         g.append(b);
       }
       c.append(g);
@@ -113,32 +186,36 @@ function render() {
 }
 
 function tick() {
-  document.querySelectorAll('.timer').forEach(t => {
-    const left = Number(t.dataset.end) - (Date.now() + offset);
-    t.textContent = '⏳ ' + fmt(left);
-    if (left <= 0 && !t.dataset.done) { t.dataset.done = 1; setTimeout(() => load(), 3000); }
+  document.querySelectorAll('.timer').forEach(x => {
+    const left = Number(x.dataset.end) - (Date.now() + offset);
+    x.textContent = '⏳ ' + fmt(left);
+    if (left <= 0 && !x.dataset.done) { x.dataset.done = 1; setTimeout(() => load(), 3000); }
   });
 }
 setInterval(tick, 1000);
 
 function load(drawId, pick) {
-  if (!API.startsWith('https://script.google.com/')) { error = 'Paste your /exec link into index.html.'; return render(); }
-  if (!tg.initData) { error = 'Open this from the bot menu button.'; return render(); }
+  if (!API.startsWith('https://script.google.com/')) { error = t('errPaste'); return render(); }
+  if (!tg.initData) { error = t('errOpen'); return render(); }
   fetch(API + '?api=1' + (pick ? '&drawId=' + drawId + '&pick=' + pick : ''), { method: 'POST', body: tg.initData })
     .then(r => r.json())
     .then(d => {
       if (d.error) throw new Error(d.error);
       data = d; offset = d.now - Date.now(); error = '';
       if (pick) sel = null;
-      render();
-      if (d.message) say(d.message);
+      applyStatic(); render();
+      if (d.message) say(lang === 'am' && SERVER[d.message] ? SERVER[d.message] : d.message);
     })
-    .catch(e => { error = 'Could not load: ' + e.message; render(); });
+    .catch(e => { error = t('errLoad') + e.message; render(); });
 }
+
+function save() { try { localStorage.setItem('lang', lang); localStorage.setItem('theme', theme); } catch (e) {} }
+$('langBtn').onclick = () => { lang = lang === 'en' ? 'am' : 'en'; save(); applyStatic(); render(); };
+$('themeBtn').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; save(); applyStatic(); };
 
 function openChannel() {
   if (CHANNEL.startsWith('https://t.me/')) go(CHANNEL);
-  else say('The channel is coming soon.');
+  else say(t('soon'));
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
@@ -146,10 +223,9 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   render();
 });
-document.querySelectorAll('a[data-u]').forEach(a => a.onclick = ev => { ev.preventDefault(); go('https://t.me/' + a.dataset.u); });
 $('refresh').onclick = () => load();
 $('rules').onclick = () => $('rulesBox').hidden = !$('rulesBox').hidden;
 $('channel').onclick = $('community').onclick = openChannel;
 $('support').onclick = () => go('https://t.me/jkalukal');
-render(); load();
+applyStatic(); render(); load();
 </script></body></html>
