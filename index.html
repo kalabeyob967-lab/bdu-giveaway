@@ -30,6 +30,7 @@ footer{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .desc{color:#a9cdbd;font-size:14px;line-height:1.45;white-space:pre-line}.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .line{border-top:1px solid #1c7a56;margin-top:12px;padding-top:12px;font-size:13px;color:#a9cdbd}
 .timer{font-size:24px;font-weight:800;color:#ffd24a;margin-top:4px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #1c7a56;background:#021f15;color:#fff;font:inherit}
 .gal{position:relative;margin-bottom:12px}.gal img{width:100%;max-height:340px;object-fit:contain;display:block;border-radius:16px;background:#0b2f22}
 .arrow{position:absolute;top:40%;padding:6px 13px;font-size:24px;background:#000a;color:#fff;border:0}.arrow.l{left:6px}.arrow.r{right:6px}
 .dots{text-align:center;margin-top:8px}.dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#2c5246}.dots span.on{background:#ffd24a}
@@ -72,15 +73,23 @@ const L = {
     none: 'No lotteries are open right now. Please check again soon.', noTickets: 'You have no tickets yet.', noWinners: 'No winners yet.',
     open: 'waiting for the draw', won: '🏆 you won!', closed: 'draw finished', winner: 'Winner: ', number: 'number',
     taken: n => '🎟 ' + n + ' numbers taken', drawDate: 'Draw date: ', back: '← Back', chooseNums: 'Choose your numbers',
-    freeNote: m => 'Free to enter. You can take up to ' + m + ' numbers. Taken numbers are hidden.',
+    freeNote: m => 'You can take up to ' + m + ' numbers right now (half of the free numbers). Taken numbers are hidden.',
     selected: 'Selected: ', owned: 'Your numbers: ', noneSel: 'none yet', confirm: '✅ Confirm numbers', confirmQ: n => 'Take ' + n + ' number(s)?',
-    m_ended: 'This lottery has ended.', m_max: m => 'You can take up to ' + m + ' numbers in one lottery.', m_taken: l => 'Number ' + l.join(', ') + ' was just taken. Pick again.', m_ok: 'Your numbers are saved. Good luck!',
+    m_ended: 'This lottery has ended.', m_max: m => 'You can take up to ' + m + ' numbers right now.', m_full: 'You have reached the limit for this lottery.', m_taken: l => 'Number ' + l.join(', ') + ' was just taken. Pick again.', m_ok: 'Your numbers are saved. Good luck!',
+    price: p => p + ' ETB per number', total: 'Total: ', payBtn: '💳 Continue to payment', payTitle: '💳 Payment',
+    payIntro: a => 'Send exactly ' + a + ' ETB to one of these accounts, then enter the transaction number below.',
+    accTele: 'Telebirr: ', accCbe: 'CBE: ', accName: 'Account name: ', bankL: 'Bank', refL: 'Transaction number / receipt ID', submit: 'Submit payment',
+    cancel: 'Cancel order', held: 'Numbers reserved for you: ', paying: 'Checking your payment…',
+    m_order: 'Your numbers are reserved for 10 minutes. Please pay now.', m_needpay: 'This lottery needs payment. Tap Continue to payment.',
+    m_paid: 'Payment confirmed. Your numbers are saved. Good luck!', m_review: 'We received your payment. An admin will confirm it shortly.',
+    m_dup: 'This transaction number was already used.', m_amount: 'The amount is less than your order total.', m_receiver: 'The payment was not sent to our account.',
+    m_old: 'This payment is older than your order.', m_notfound: 'We could not find this transaction. Check the number and try again.', m_noorder: 'This order is no longer available.',
     channel: '📢 JOIN OFFICIAL CHANNEL', support: 'Support', community: 'Community', soon: 'The channel is coming soon.',
     errPaste: 'Paste your /exec link into index.html.', errOpen: 'Open this from the bot menu button.', errLoad: 'Could not load: ',
     rulesHtml: m => `<h3>How to use BDU LOTTERY</h3><b style="color:#ffd24a">How to participate</b>
 <ol><li>Tap a product to open it.</li><li>Choose your available numbers.</li><li>Press Confirm. No payment is needed.</li><li>See your numbers under My Tickets.</li></ol>
 <b style="color:#ffd24a">Important rules</b>
-<ol><li>Entry is free. Never send money to anyone.</li><li>You can take up to ${m} numbers in each lottery.</li><li>A taken number cannot be chosen again.</li><li>Every lottery has a countdown. When it ends, one number is chosen at random as the winner.</li><li>The winner is announced in the Winners tab.</li></ol>
+<ol><li>Entry is free. Never send money to anyone.</li><li>You can take up to half of the numbers in each lottery. When 5 or fewer are left, you can take all of them.</li><li>A taken number cannot be chosen again.</li><li>Every lottery has a countdown. When it ends, one number is chosen at random as the winner.</li><li>The winner is announced in the Winners tab.</li></ol>
 For questions or complaints, contact us at <a href="#" data-u="Eyosi_so" style="color:#9ab8ff">@Eyosi_so</a> or <a href="#" data-u="Kalual" style="color:#9ab8ff">@Kalual</a>.`
   },
   am: {
@@ -91,15 +100,23 @@ For questions or complaints, contact us at <a href="#" data-u="Eyosi_so" style="
     none: 'አሁን ክፍት ዕጣ የለም። እባክዎ በቅርቡ እንደገና ይመልከቱ።', noTickets: 'እስካሁን ምንም ትኬት የለዎትም።', noWinners: 'እስካሁን አሸናፊ የለም።',
     open: 'ዕጣውን በመጠበቅ ላይ', won: '🏆 አሸንፈዋል!', closed: 'ዕጣው ተጠናቋል', winner: 'አሸናፊ፦ ', number: 'ቁጥር',
     taken: n => '🎟 ' + n + ' ቁጥሮች ተወስደዋል', drawDate: 'የዕጣ ቀን፦ ', back: '← ተመለስ', chooseNums: 'ቁጥሮችዎን ይምረጡ',
-    freeNote: m => 'ተሳትፎ ነፃ ነው። እስከ ' + m + ' ቁጥሮች መውሰድ ይችላሉ። የተወሰዱ ቁጥሮች አይታዩም።',
+    freeNote: m => 'አሁን እስከ ' + m + ' ቁጥሮች መውሰድ ይችላሉ (ከነፃዎቹ ግማሽ)። የተወሰዱ ቁጥሮች አይታዩም።',
     selected: 'የተመረጡ፦ ', owned: 'የእርስዎ ቁጥሮች፦ ', noneSel: 'እስካሁን የለም', confirm: '✅ ቁጥሮችን አረጋግጥ', confirmQ: n => n + ' ቁጥር(ሮች) ይውሰዱ?',
-    m_ended: 'ይህ ዕጣ ተጠናቋል።', m_max: m => 'በአንድ ዕጣ እስከ ' + m + ' ቁጥሮች ብቻ መውሰድ ይችላሉ።', m_taken: l => 'ቁጥር ' + l.join(', ') + ' አሁን ተወስዷል። እንደገና ይምረጡ።', m_ok: 'ቁጥሮችዎ ተቀምጠዋል። መልካም ዕድል!',
+    m_ended: 'ይህ ዕጣ ተጠናቋል።', m_max: m => 'አሁን እስከ ' + m + ' ቁጥሮች ብቻ መውሰድ ይችላሉ።', m_full: 'በዚህ ዕጣ የሚፈቀደውን ገደብ ደርሰዋል።', m_taken: l => 'ቁጥር ' + l.join(', ') + ' አሁን ተወስዷል። እንደገና ይምረጡ።', m_ok: 'ቁጥሮችዎ ተቀምጠዋል። መልካም ዕድል!',
+    price: p => p + ' ብር ለአንድ ቁጥር', total: 'ጠቅላላ፦ ', payBtn: '💳 ወደ ክፍያ ቀጥል', payTitle: '💳 ክፍያ',
+    payIntro: a => 'በትክክል ' + a + ' ብር ከእነዚህ አካውንቶች ወደ አንዱ ይላኩ፤ ከዚያ የግብይት ቁጥሩን ከታች ያስገቡ።',
+    accTele: 'ቴሌብር፦ ', accCbe: 'ንግድ ባንክ፦ ', accName: 'የአካውንት ስም፦ ', bankL: 'ባንክ', refL: 'የግብይት ቁጥር / የደረሰኝ መታወቂያ', submit: 'ክፍያ አስገባ',
+    cancel: 'ትዕዛዙን ሰርዝ', held: 'ለእርስዎ የተያዙ ቁጥሮች፦ ', paying: 'ክፍያዎን በመፈተሽ ላይ…',
+    m_order: 'ቁጥሮችዎ ለ10 ደቂቃ ተይዘዋል። አሁን ይክፈሉ።', m_needpay: 'ይህ ዕጣ ክፍያ ይፈልጋል። «ወደ ክፍያ ቀጥል»ን ይንኩ።',
+    m_paid: 'ክፍያ ተረጋግጧል። ቁጥሮችዎ ተቀምጠዋል። መልካም ዕድል!', m_review: 'ክፍያዎ ደርሶናል። አስተዳዳሪው በቅርቡ ያረጋግጣል።',
+    m_dup: 'ይህ የግብይት ቁጥር አስቀድሞ ጥቅም ላይ ውሏል።', m_amount: 'የተከፈለው መጠን ከትዕዛዝዎ ጠቅላላ ያነሰ ነው።', m_receiver: 'ክፍያው ወደ አካውንታችን አልተላከም።',
+    m_old: 'ይህ ክፍያ ከትዕዛዝዎ በፊት የተፈጸመ ነው።', m_notfound: 'ይህን ግብይት ማግኘት አልተቻለም። ቁጥሩን ፈትሸው እንደገና ይሞክሩ።', m_noorder: 'ይህ ትዕዛዝ አሁን የለም።',
     channel: '📢 ኦፊሴላዊውን ቻናል ይቀላቀሉ', support: 'እገዛ', community: 'ማህበረሰብ', soon: 'ቻናሉ በቅርቡ ይከፈታል።',
     errPaste: 'የ /exec ሊንክዎን በ index.html ውስጥ ያስገቡ።', errOpen: 'ይህንን ከቦቱ ምናሌ ቁልፍ ይክፈቱ።', errLoad: 'መጫን አልተቻለም፦ ',
     rulesHtml: m => `<h3>BDU ዕጣን እንዴት መጠቀም ይቻላል</h3><b style="color:#ffd24a">እንዴት መሳተፍ ይቻላል</b>
 <ol><li>ምርቱን ለመክፈት ይንኩት።</li><li>ነፃ ቁጥሮችዎን ይምረጡ።</li><li>«አረጋግጥ»ን ይጫኑ። ምንም ክፍያ አያስፈልግም።</li><li>ቁጥሮችዎን በ«የእኔ ትኬቶች» ውስጥ ይመልከቱ።</li></ol>
 <b style="color:#ffd24a">አስፈላጊ ደንቦች</b>
-<ol><li>ተሳትፎ ነፃ ነው። ለማንም ገንዘብ አይላኩ።</li><li>በእያንዳንዱ ዕጣ እስከ ${m} ቁጥሮች መውሰድ ይችላሉ።</li><li>የተወሰደ ቁጥር እንደገና ሊመረጥ አይችልም።</li><li>እያንዳንዱ ዕጣ የሰዓት ቆጣሪ አለው። ሲያልቅ አንድ ቁጥር በዘፈቀደ አሸናፊ ሆኖ ይመረጣል።</li><li>አሸናፊው በ«አሸናፊዎች» ገጽ ይገለጻል።</li></ol>
+<ol><li>ተሳትፎ ነፃ ነው። ለማንም ገንዘብ አይላኩ።</li><li>በእያንዳንዱ ዕጣ እስከ ግማሽ ቁጥሮች መውሰድ ይችላሉ። 5 ወይም ከዚያ በታች ሲቀሩ ሁሉንም መውሰድ ይችላሉ።</li><li>የተወሰደ ቁጥር እንደገና ሊመረጥ አይችልም።</li><li>እያንዳንዱ ዕጣ የሰዓት ቆጣሪ አለው። ሲያልቅ አንድ ቁጥር በዘፈቀደ አሸናፊ ሆኖ ይመረጣል።</li><li>አሸናፊው በ«አሸናፊዎች» ገጽ ይገለጻል።</li></ol>
 ለጥያቄ ወይም ቅሬታ <a href="#" data-u="Eyosi_so" style="color:#9ab8ff">@Eyosi_so</a> ወይም <a href="#" data-u="Kalual" style="color:#9ab8ff">@Kalual</a> ያነጋግሩ።`
   }
 };
@@ -135,6 +152,23 @@ function applyStatic() {
   if (data) $('count').textContent = t('users')(data.count);
 }
 
+function payPanel(v, d, o) {
+  const box = el('div', 'box');
+  box.append(el('h3', '', t('payTitle')), el('div', '', t('payIntro')(o.total)));
+  if (data.pay.telebirr) box.append(el('div', '', t('accTele') + data.pay.telebirr));
+  if (data.pay.cbe) box.append(el('div', '', t('accCbe') + data.pay.cbe));
+  if (data.pay.name) box.append(el('div', '', t('accName') + data.pay.name));
+  box.append(el('div', '', t('held') + o.numbers.map(pad3).join(', ')));
+  const tm = el('div', 'timer'); tm.dataset.end = o.createdAt + 600000; box.append(tm);
+  const bank = el('select'); [['telebirr', 'Telebirr'], ['cbe', 'CBE']].forEach(x => bank.append(Object.assign(el('option', '', x[1]), { value: x[0] })));
+  const ref = el('input'); ref.placeholder = t('refL'); ref.autocomplete = 'off';
+  const go = el('button', 'main', t('submit')); go.style.marginTop = '4px';
+  go.onclick = () => { if (ref.value.trim().length < 6) return; go.disabled = true; go.textContent = t('paying'); load({ act: 'pay', orderId: o.id, bank: bank.value, ref: ref.value.trim() }); };
+  const no = el('button', '', t('cancel')); no.style.marginTop = '8px'; no.onclick = () => load({ act: 'cancel', orderId: o.id });
+  box.append(bank, ref, go, no);
+  v.append(box);
+}
+
 function detailView(v, d) {
   v.append(Object.assign(el('button', '', t('back')), { onclick: () => { sel = null; chosen = []; render(); window.scrollTo(0, 0); } }));
   const ps = pics(d), i = pos[d.id] || 0;
@@ -154,16 +188,18 @@ function detailView(v, d) {
   if (d.description) v.append(el('div', 'desc', d.description));
   const info = el('div', 'line', t('drawDate') + when(d.endsAt));
   const tm = el('div', 'timer'); tm.dataset.end = d.endsAt; info.append(tm); v.append(info);
-  v.append(el('h3', '', t('chooseNums')), el('div', 'desc', t('freeNote')(data.max)));
+  const od = data.orders.find(x => x.drawId === d.id);
+  if (od) { payPanel(v, d, od); return; }
+  v.append(el('h3', '', t('chooseNums')), el('div', 'desc', (d.price ? t('price')(d.price) + '. ' : '') + t('freeNote')(d.room)));
   const board = el('div'); board.id = 'board'; board.style.marginTop = '12px';
-  for (let n = 1; n <= data.maxNumber; n++) {
+  for (let n = 1; n <= d.count; n++) {
     const mine = d.mine.includes(n);
     if (d.taken.includes(n) && !mine) continue;           // taken numbers are hidden
     const b = el('button', mine ? 'mine' : chosen.includes(n) ? 'sel' : '', pad3(n));
     if (mine) b.disabled = true;
     else b.onclick = () => {
       if (chosen.includes(n)) chosen = chosen.filter(x => x !== n);
-      else if (chosen.length + d.mine.length >= data.max) return say(t('m_max')(data.max));
+      else if (chosen.length >= d.room) return say(d.room ? t('m_max')(d.room) : t('m_full'));
       else chosen.push(n);
       render();
     };
@@ -172,10 +208,11 @@ function detailView(v, d) {
   v.append(board);
   const box = el('div', 'box');
   box.append(el('div', '', t('selected') + (chosen.length ? chosen.slice().sort((a, b) => a - b).map(pad3).join(', ') : t('noneSel'))));
+  if (d.price) box.append(el('div', '', t('total') + chosen.length * d.price + ' ETB'));
   if (d.mine.length) box.append(el('div', '', t('owned') + d.mine.map(pad3).join(', ')));
   v.append(box);
-  const ok = el('button', 'main', t('confirm')); ok.style.marginTop = '0'; ok.disabled = !chosen.length;
-  ok.onclick = () => tg.showConfirm(t('confirmQ')(chosen.length), y => y && load(d.id, chosen));
+  const ok = el('button', 'main', d.price ? t('payBtn') : t('confirm')); ok.style.marginTop = '0'; ok.disabled = !chosen.length;
+  ok.onclick = () => d.price ? load({ act: 'order', drawId: d.id, picks: chosen.join(',') }) : tg.showConfirm(t('confirmQ')(chosen.length), y => y && load({ drawId: d.id, picks: chosen.join(',') }));
   v.append(ok);
 }
 
@@ -204,6 +241,7 @@ function render() {
     const img = el('img'); img.src = pics(d)[0]; img.alt = d.name;
     const b = el('div', 'pbody');
     b.append(el('span', 'badge', t('taken')(d.taken.length)), el('h3', '', d.name));
+    if (d.price) b.append(el('div', '', t('price')(d.price)));
     if (d.description) b.append(el('div', 'desc clamp', d.description));
     const line = el('div', 'line', t('drawDate') + when(d.endsAt));
     const tm = el('div', 'timer'); tm.dataset.end = d.endsAt; line.append(tm); b.append(line);
@@ -223,17 +261,18 @@ function tick() {
 }
 setInterval(tick, 1000);
 
-function load(drawId, picks) {
+function load(extra) {
   if (!API.startsWith('https://script.google.com/')) { error = t('errPaste'); return render(); }
   if (!tg.initData) { error = t('errOpen'); return render(); }
-  fetch(API + '?api=1' + (picks ? '&drawId=' + drawId + '&picks=' + picks.join(',') : ''), { method: 'POST', body: tg.initData })
+  const q = Object.keys(extra || {}).map(k => '&' + k + '=' + encodeURIComponent(extra[k])).join('');
+  fetch(API + '?api=1' + q, { method: 'POST', body: tg.initData })
     .then(r => r.json())
     .then(d => {
       if (d.error) throw new Error(d.error);
       data = d; offset = d.now - Date.now(); error = '';
-      if (picks) chosen = [];
+      if (extra && extra.picks && d.msg && (d.msg.code === 'ok' || d.msg.code === 'order')) chosen = [];
       applyStatic(); render();
-      if (d.msg) { const f = L[lang]['m_' + d.msg.code]; say(typeof f === 'function' ? f(d.msg.code === 'max' ? d.msg.n : d.msg.list) : f); }
+      if (d.msg) { const f = L[lang][d.msg.code === 'max' && !d.msg.n ? 'm_full' : 'm_' + d.msg.code]; say(typeof f === 'function' ? f(d.msg.code === 'max' ? d.msg.n : d.msg.list) : f); }
     })
     .catch(e => { error = t('errLoad') + e.message; render(); });
 }
