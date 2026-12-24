@@ -42,12 +42,40 @@ body.light small,body.light .desc,body.light .line{color:#3d6b58}body.light head
 body.light button:not(.main):not(.on):not(.gold):not(.sel):not(.mine){background:#fff;color:#06281b;border-color:#9fd9bf}
 body.light .card,body.light .pcard,body.light .box{background:#fff;color:#27493a;border-color:#9fd9bf}body.light .logo{background:#dff5ea}
 body.light .pill,body.light .badge{color:#0a7a52;border-color:#9fd9bf}
+  .notify-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #ffd24a;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #17452e, #06301f);
+}
+.notify-box h3 {
+  margin: 0 0 8px;
+  color: #ffd24a;
+  font-size: 17px;
+}
+.notify-box p {
+  margin: 0 0 12px;
+  color: #c5dfd2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notify-box button {
+  width: 100%;
+  margin-top: 8px;
+}
 </style></head><body>
 <header><div class="logo">🎁</div><div><h1>BDU STUDENTS LOTTERY</h1>
 <small data-i="sub"></small><br><span class="pill" id="count">👥 …</span></div>
 <div class="tools"><button id="langBtn">አማ</button><button id="themeBtn">🌙</button></div></header>
 <div class="label" data-i="welcome"></div><h2 id="hello">Hello! 👋</h2>
 <small data-i="intro"></small>
+  <div class="notify-box" id="notifyBox">
+  <h3 data-i="notifyTitle"></h3>
+  <p data-i="notifyText"></p>
+  <button id="notifyBtn" data-i="notifyBtn"></button>
+  <button id="confirmNotifyBtn" data-i="confirmNotify"></button>
+</div>
 <nav><button data-t="home" class="on" data-i="home"></button><button data-t="tickets" data-i="tickets"></button><button data-t="winners" data-i="winners"></button></nav>
 <div id="listTop">
 <div class="row"><b id="title"></b><button id="refresh" data-i="refresh"></button></div>
@@ -91,6 +119,17 @@ const L = {
 <b style="color:#ffd24a">Important rules</b>
 <ol><li>Entry is free. Never send money to anyone.</li><li>You can take up to half of the numbers in each lottery. When 5 or fewer are left, you can take all of them.</li><li>A taken number cannot be chosen again.</li><li>Every lottery has a countdown. When it ends, one number is chosen at random as the winner.</li><li>The winner is announced in the Winners tab.</li></ol>
 For questions or complaints, contact us at <a href="#" data-u="Eyosi_so" style="color:#9ab8ff">@Eyosi_so</a> or <a href="#" data-u="Kalual" style="color:#9ab8ff">@Kalual</a>.`
+ notifyTitle: '🔔 DON’T MISS IMPORTANT UPDATES!',
+notifyText: 'Enable bot notifications to hear about new lotteries, closing reminders and winner announcements.',
+notifyBtn: '🔔 UNMUTE BOT',
+confirmNotify: '✅ I’VE ENABLED NOTIFICATIONS',
+notifyGuide:
+  '🔔 ENABLE BOT NOTIFICATIONS\n\n' +
+  '1. Open the BDU Students Lottery bot chat.\n' +
+  '2. Tap the bot name at the top.\n' +
+  '3. Open Notifications.\n' +
+  '4. Turn notifications ON.\n\n' +
+  'Then return here and confirm!',
   },
   am: {
     sub: 'ለመሳተፍ ነፃ። ዕድልዎን ይሞክሩ።', welcome: 'እንኳን ደህና መጡ', intro: 'ዕድለኛ ቁጥሮችዎን ይምረጡ፤ ተሳትፎዎን ይከታተሉ።',
@@ -119,6 +158,17 @@ For questions or complaints, contact us at <a href="#" data-u="Eyosi_so" style="
 <ol><li>ተሳትፎ ነፃ ነው። ለማንም ገንዘብ አይላኩ።</li><li>በእያንዳንዱ ዕጣ እስከ ግማሽ ቁጥሮች መውሰድ ይችላሉ። 5 ወይም ከዚያ በታች ሲቀሩ ሁሉንም መውሰድ ይችላሉ።</li><li>የተወሰደ ቁጥር እንደገና ሊመረጥ አይችልም።</li><li>እያንዳንዱ ዕጣ የሰዓት ቆጣሪ አለው። ሲያልቅ አንድ ቁጥር በዘፈቀደ አሸናፊ ሆኖ ይመረጣል።</li><li>አሸናፊው በ«አሸናፊዎች» ገጽ ይገለጻል።</li></ol>
 ለጥያቄ ወይም ቅሬታ <a href="#" data-u="Eyosi_so" style="color:#9ab8ff">@Eyosi_so</a> ወይም <a href="#" data-u="Kalual" style="color:#9ab8ff">@Kalual</a> ያነጋግሩ።`
   }
+  notifyTitle: '🔔 አስፈላጊ ማሳወቂያዎችን እንዳያመልጥዎ!',
+notifyText: 'ስለ አዲስ ዕጣዎች፣ የመዝጊያ ማስታወሻዎችና አሸናፊዎች ለማወቅ የቦቱን ማሳወቂያ ያብሩ።',
+notifyBtn: '🔔 ቦቱን UNMUTE ያድርጉ',
+confirmNotify: '✅ ማሳወቂያዎችን አብርቻለሁ',
+notifyGuide:
+  '🔔 የቦቱን ማሳወቂያ ለማብራት፦\n\n' +
+  '1. የBDU Students Lottery ቦት ቻትን ይክፈቱ።\n' +
+  '2. ከላይ የቦቱን ስም ይጫኑ።\n' +
+  '3. Notifications ይክፈቱ።\n' +
+  '4. ማሳወቂያዎችን ON ያድርጉ።\n\n' +
+  'ከዚያ ወደ Mini App ተመልሰው ያረጋግጡ။',
 };
 
 let lang = 'en', theme = 'dark';
