@@ -58,7 +58,7 @@ body.light .pill,body.light .badge{color:#0a7a52;border-color:#9fd9bf}
 <button class="main" id="channel" data-i="channel"></button>
 <footer><button class="main" id="support" style="width:auto;margin:0" data-i="support"></button><button class="gold" id="community" data-i="community"></button></footer>
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbw9YRi3ZCK8X43vQNVgypAo-gv3W1G1viuxOQ-1SpqLnJJTeF7yIOkvWvGSC6p6ahuX/exec';
+const API = 'PASTE_YOUR_EXEC_URL_HERE';
 const CHANNEL = 'PASTE_YOUR_CHANNEL_LINK_HERE'; // like https://t.me/yourchannel
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
@@ -78,12 +78,12 @@ const L = {
     m_ended: 'This lottery has ended.', m_max: m => 'You can take up to ' + m + ' numbers right now.', m_full: 'You have reached the limit for this lottery.', m_taken: l => 'Number ' + l.join(', ') + ' was just taken. Pick again.', m_ok: 'Your numbers are saved. Good luck!',
     price: p => p + ' ETB per number', total: 'Total: ', payBtn: '💳 Continue to payment', payTitle: '💳 Payment',
     payIntro: a => 'Send exactly ' + a + ' ETB to one of these accounts, then enter the transaction number below.',
-    accTele: 'Telebirr: ', accCbe: 'CBE: ', accName: 'Account name: ', bankL: 'Bank', refL: 'Transaction number / receipt ID', submit: 'Submit payment',
+    accTele: 'Telebirr: ', accCbe: 'CBE: ', accBoa: 'Bank of Abyssinia: ', acc5L: 'Last 5 digits of the BOA account you paid from', accName: 'Account name: ', bankL: 'Bank', refL: 'Transaction number / receipt ID', submit: 'Submit payment',
     cancel: 'Cancel order', held: 'Numbers reserved for you: ', paying: 'Checking your payment…',
     m_order: 'Your numbers are reserved for 10 minutes. Please pay now.', m_needpay: 'This lottery needs payment. Tap Continue to payment.',
     m_paid: 'Payment confirmed. Your numbers are saved. Good luck!', m_review: 'We received your payment. An admin will confirm it shortly.',
     m_dup: 'This transaction number was already used.', m_amount: 'The amount is less than your order total.', m_receiver: 'The payment was not sent to our account.',
-    m_old: 'This payment is older than your order.', m_notfound: 'We could not find this transaction. Check the number and try again.', m_noorder: 'This order is no longer available.',
+    m_old: 'This payment is older than your order.', m_notfound: 'We could not find this transaction. Check the number and try again.', m_noorder: 'This order is no longer available.', m_need5: 'Enter the last 5 digits of the Bank of Abyssinia account you paid from.', photoL: 'Or upload a screenshot of the receipt (keep the QR code and all text visible)', m_unreadable: 'We could not read this receipt. Send a clearer, uncropped screenshot or type the transaction number.',
     channel: '📢 JOIN OFFICIAL CHANNEL', support: 'Support', community: 'Community', soon: 'The channel is coming soon.',
     errPaste: 'Paste your /exec link into index.html.', errOpen: 'Open this from the bot menu button.', errLoad: 'Could not load: ',
     rulesHtml: m => `<h3>How to use BDU LOTTERY</h3><b style="color:#ffd24a">How to participate</b>
@@ -105,12 +105,12 @@ For questions or complaints, contact us at <a href="#" data-u="Eyosi_so" style="
     m_ended: 'ይህ ዕጣ ተጠናቋል።', m_max: m => 'አሁን እስከ ' + m + ' ቁጥሮች ብቻ መውሰድ ይችላሉ።', m_full: 'በዚህ ዕጣ የሚፈቀደውን ገደብ ደርሰዋል።', m_taken: l => 'ቁጥር ' + l.join(', ') + ' አሁን ተወስዷል። እንደገና ይምረጡ።', m_ok: 'ቁጥሮችዎ ተቀምጠዋል። መልካም ዕድል!',
     price: p => p + ' ብር ለአንድ ቁጥር', total: 'ጠቅላላ፦ ', payBtn: '💳 ወደ ክፍያ ቀጥል', payTitle: '💳 ክፍያ',
     payIntro: a => 'በትክክል ' + a + ' ብር ከእነዚህ አካውንቶች ወደ አንዱ ይላኩ፤ ከዚያ የግብይት ቁጥሩን ከታች ያስገቡ።',
-    accTele: 'ቴሌብር፦ ', accCbe: 'ንግድ ባንክ፦ ', accName: 'የአካውንት ስም፦ ', bankL: 'ባንክ', refL: 'የግብይት ቁጥር / የደረሰኝ መታወቂያ', submit: 'ክፍያ አስገባ',
+    accTele: 'ቴሌብር፦ ', accCbe: 'ንግድ ባንክ፦ ', accBoa: 'አቢሲኒያ ባንክ፦ ', acc5L: 'የከፈሉበት የአቢሲኒያ አካውንት የመጨረሻ 5 አሃዞች', accName: 'የአካውንት ስም፦ ', bankL: 'ባንክ', refL: 'የግብይት ቁጥር / የደረሰኝ መታወቂያ', submit: 'ክፍያ አስገባ',
     cancel: 'ትዕዛዙን ሰርዝ', held: 'ለእርስዎ የተያዙ ቁጥሮች፦ ', paying: 'ክፍያዎን በመፈተሽ ላይ…',
     m_order: 'ቁጥሮችዎ ለ10 ደቂቃ ተይዘዋል። አሁን ይክፈሉ።', m_needpay: 'ይህ ዕጣ ክፍያ ይፈልጋል። «ወደ ክፍያ ቀጥል»ን ይንኩ።',
     m_paid: 'ክፍያ ተረጋግጧል። ቁጥሮችዎ ተቀምጠዋል። መልካም ዕድል!', m_review: 'ክፍያዎ ደርሶናል። አስተዳዳሪው በቅርቡ ያረጋግጣል።',
     m_dup: 'ይህ የግብይት ቁጥር አስቀድሞ ጥቅም ላይ ውሏል።', m_amount: 'የተከፈለው መጠን ከትዕዛዝዎ ጠቅላላ ያነሰ ነው።', m_receiver: 'ክፍያው ወደ አካውንታችን አልተላከም።',
-    m_old: 'ይህ ክፍያ ከትዕዛዝዎ በፊት የተፈጸመ ነው።', m_notfound: 'ይህን ግብይት ማግኘት አልተቻለም። ቁጥሩን ፈትሸው እንደገና ይሞክሩ።', m_noorder: 'ይህ ትዕዛዝ አሁን የለም።',
+    m_old: 'ይህ ክፍያ ከትዕዛዝዎ በፊት የተፈጸመ ነው።', m_notfound: 'ይህን ግብይት ማግኘት አልተቻለም። ቁጥሩን ፈትሸው እንደገና ይሞክሩ።', m_noorder: 'ይህ ትዕዛዝ አሁን የለም።', m_need5: 'የከፈሉበትን የአቢሲኒያ አካውንት የመጨረሻ 5 አሃዞች ያስገቡ።', photoL: 'ወይም የደረሰኙን ስክሪንሾት ይጫኑ (QR ኮዱና ጽሑፉ በሙሉ ይታይ)', m_unreadable: 'ይህን ደረሰኝ ማንበብ አልተቻለም። ግልጽና ያልተቆረጠ ስክሪንሾት ይላኩ ወይም የግብይት ቁጥሩን ይጻፉ።',
     channel: '📢 ኦፊሴላዊውን ቻናል ይቀላቀሉ', support: 'እገዛ', community: 'ማህበረሰብ', soon: 'ቻናሉ በቅርቡ ይከፈታል።',
     errPaste: 'የ /exec ሊንክዎን በ index.html ውስጥ ያስገቡ።', errOpen: 'ይህንን ከቦቱ ምናሌ ቁልፍ ይክፈቱ።', errLoad: 'መጫን አልተቻለም፦ ',
     rulesHtml: m => `<h3>BDU ዕጣን እንዴት መጠቀም ይቻላል</h3><b style="color:#ffd24a">እንዴት መሳተፍ ይቻላል</b>
@@ -152,20 +152,45 @@ function applyStatic() {
   if (data) $('count').textContent = t('users')(data.count);
 }
 
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1500 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+
 function payPanel(v, d, o) {
   const box = el('div', 'box');
   box.append(el('h3', '', t('payTitle')), el('div', '', t('payIntro')(o.total)));
   if (data.pay.telebirr) box.append(el('div', '', t('accTele') + data.pay.telebirr));
   if (data.pay.cbe) box.append(el('div', '', t('accCbe') + data.pay.cbe));
+  if (data.pay.boa) box.append(el('div', '', t('accBoa') + data.pay.boa));
   if (data.pay.name) box.append(el('div', '', t('accName') + data.pay.name));
   box.append(el('div', '', t('held') + o.numbers.map(pad3).join(', ')));
   const tm = el('div', 'timer'); tm.dataset.end = o.createdAt + 600000; box.append(tm);
-  const bank = el('select'); [['telebirr', 'Telebirr'], ['cbe', 'CBE']].forEach(x => bank.append(Object.assign(el('option', '', x[1]), { value: x[0] })));
+  const bank = el('select'); [['telebirr', 'Telebirr'], ['cbe', 'CBE'], ['boa', 'Bank of Abyssinia']].filter(x => data.pay[x[0]]).forEach(x => bank.append(Object.assign(el('option', '', x[1]), { value: x[0] })));
   const ref = el('input'); ref.placeholder = t('refL'); ref.autocomplete = 'off';
+  const acc5 = el('input'); acc5.placeholder = t('acc5L'); acc5.inputMode = 'numeric'; acc5.maxLength = 5; acc5.hidden = true;
+  bank.onchange = () => { acc5.hidden = bank.value !== 'boa'; };
+  const file = el('input'); file.type = 'file'; file.accept = 'image/*';
   const go = el('button', 'main', t('submit')); go.style.marginTop = '4px';
-  go.onclick = () => { if (ref.value.trim().length < 6) return; go.disabled = true; go.textContent = t('paying'); load({ act: 'pay', orderId: o.id, bank: bank.value, ref: ref.value.trim() }); };
+  go.onclick = async () => {
+    const f = file.files[0], r = ref.value.trim();
+    if (!f && r.length < 6) return;
+    go.disabled = true; go.textContent = t('paying');
+    const extra = { act: f ? 'payimg' : 'pay', orderId: o.id, bank: bank.value, ref: r, acc: acc5.value.trim() };
+    if (!f) return load(extra);
+    try { load(extra, JSON.stringify({ initData: tg.initData, image: await shrink(f) })); }
+    catch (e) { go.disabled = false; go.textContent = t('submit'); say(t('m_unreadable')); }
+  };
   const no = el('button', '', t('cancel')); no.style.marginTop = '8px'; no.onclick = () => load({ act: 'cancel', orderId: o.id });
-  box.append(bank, ref, go, no);
+  box.append(bank, ref, acc5, el('div', 'desc', t('photoL')), file, go, no);
   v.append(box);
 }
 
@@ -269,11 +294,11 @@ function tick() {
 }
 setInterval(tick, 1000);
 
-function load(extra) {
+function load(extra, body) {
   if (!API.startsWith('https://script.google.com/')) { error = t('errPaste'); return render(); }
   if (!tg.initData) { error = t('errOpen'); return render(); }
   const q = Object.keys(extra || {}).map(k => '&' + k + '=' + encodeURIComponent(extra[k])).join('');
-  fetch(API + '?api=1' + q, { method: 'POST', body: tg.initData })
+  fetch(API + '?api=1' + q, { method: 'POST', body: body || tg.initData })
     .then(r => r.json())
     .then(d => {
       if (d.error) throw new Error(d.error);
