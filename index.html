@@ -31,6 +31,10 @@ footer{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .line{border-top:1px solid #1c7a56;margin-top:12px;padding-top:12px;font-size:13px;color:#a9cdbd}
 .timer{font-size:24px;font-weight:800;color:#ffd24a;margin-top:4px}
 input,select{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #1c7a56;background:#021f15;color:#fff;font:inherit}
+.pdesc{color:#f2fff8;font-weight:700;font-size:16px;line-height:1.55;white-space:pre-line;margin:8px 0}
+.pdesc.clamp{-webkit-line-clamp:4}
+.pdesc.full{padding:14px;border-left:4px solid #ffd24a;background:#0b3a28;border-radius:12px;font-size:17px}
+body.light .pdesc{color:#06281b}body.light .pdesc.full{background:#e3f6ec}
 .gal{position:relative;margin-bottom:12px}.gal img{width:100%;max-height:340px;object-fit:contain;display:block;border-radius:16px;background:#0b2f22}
 .arrow{position:absolute;top:40%;padding:6px 13px;font-size:24px;background:#000a;color:#fff;border:0}.arrow.l{left:6px}.arrow.r{right:6px}
 .dots{text-align:center;margin-top:8px}.dots span{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#2c5246}.dots span.on{background:#ffd24a}
@@ -210,7 +214,7 @@ function detailView(v, d) {
     g.append(pv, nx, dots);
   }
   v.append(g, el('span', 'badge', t('taken')(d.taken.length)), el('h2', '', d.name));
-  if (d.description) v.append(el('div', 'desc', d.description));
+  if (d.description) v.append(el('div', 'pdesc full', d.description));
   const info = el('div', 'line', t('drawDate') + when(d.endsAt));
   const tm = el('div', 'timer'); tm.dataset.end = d.endsAt; info.append(tm); v.append(info);
   const od = data.orders.find(x => x.drawId === d.id);
@@ -275,7 +279,7 @@ function render() {
     const b = el('div', 'pbody');
     b.append(el('span', 'badge', t('taken')(d.taken.length)), el('h3', '', d.name));
     if (d.price) b.append(el('div', '', t('price')(d.price)));
-    if (d.description) b.append(el('div', 'desc clamp', d.description));
+    if (d.description) b.append(el('div', 'pdesc clamp', d.description));
     const line = el('div', 'line', t('drawDate') + when(d.endsAt));
     const tm = el('div', 'timer'); tm.dataset.end = d.endsAt; line.append(tm); b.append(line);
     c.append(img, b);
