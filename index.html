@@ -226,7 +226,15 @@ function render() {
   if (!data) { v.append(el('div', 'card', error || t('loading'))); return; }
   if (tab === 'tickets') {
     if (!data.tickets.length) v.append(el('div', 'card', t('noTickets')));
-    data.tickets.forEach(x => v.append(el('div', 'card', x.name + '\n' + t('number') + ': ' + x.numbers.map(pad3).join(', ') + '\n' + t(x.status))));
+    data.tickets.forEach(x => {
+      const c = el('div', 'card'); c.append(x.name + '\n' + t('number') + ': ');
+      x.numbers.forEach((num, j) => {
+        if (j) c.append(', ');
+        if (num === x.win) { const b = el('b', '', pad3(num)); b.style.color = '#ffd24a'; b.style.fontSize = '1.2em'; c.append(b); }
+        else c.append(pad3(num));
+      });
+      c.append('\n' + t(x.status)); v.append(c);
+    });
     return;
   }
   if (tab === 'winners') {
